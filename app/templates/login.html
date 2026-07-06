@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 | THSS RAG</title>
+    <link rel="stylesheet" href="/static/app.css?v=20260624-font" />
+  </head>
+  <body class="login-body">
+    <main class="login-shell">
+      <section class="login-panel">
+        <div>
+          <p class="eyebrow">THSS Knowledge Base</p>
+          <h1>清华大学软件学院 RAG</h1>
+        </div>
+        <form method="post" action="/login" class="login-form">
+          <label>
+            用户名
+            <input name="username" autocomplete="username" required />
+          </label>
+          <label>
+            密码
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          {% if error %}<p class="error">{{ error }}</p>{% endif %}
+          <button type="submit">登录</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

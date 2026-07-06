@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>模型使用情况</title>
+    <link rel="stylesheet" href="/static/app.css?v=20260624-font" />
+  </head>
+  <body>
+    <main class="usage-shell">
+      <header class="topbar usage-topbar">
+        <div>
+          <p class="eyebrow">Usage</p>
+          <h1>模型使用情况</h1>
+        </div>
+        <div class="topbar-actions">
+          <a class="ghost-link" href="/chat">Chat</a>
+          <button id="usage-refresh" class="ghost" type="button">刷新</button>
+        </div>
+      </header>
+      <section class="usage-content">
+        <section id="usage-totals" class="usage-totals" aria-label="总体使用情况"></section>
+        <section class="usage-section">
+          <h2>按模型汇总</h2>
+          <table class="usage-table">
+            <thead>
+              <tr>
+                <th>模型</th>
+                <th>Provider</th>
+                <th>请求</th>
+                <th>Tokens</th>
+              </tr>
+            </thead>
+            <tbody id="usage-models"></tbody>
+          </table>
+        </section>
+        <section class="usage-section">
+          <h2>最近 7 天</h2>
+          <table class="usage-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>请求</th>
+                <th>Tokens</th>
+              </tr>
+            </thead>
+            <tbody id="usage-daily"></tbody>
+          </table>
+        </section>
+        <section class="usage-section">
+          <h2>最近失败</h2>
+          <div id="usage-failures" class="usage-failures"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/usage.js?v=20260624-font"></script>
+  </body>
+</html>

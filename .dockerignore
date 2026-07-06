@@ -1,0 +1,9 @@
+.env
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+reports/*.jsonl
+deploy/certs/*.key
+deploy/certs/*.crt
+docs/superpowers

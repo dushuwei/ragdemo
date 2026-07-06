@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    network_mode: host
+    command: ["uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"]
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:1.27-alpine
+    network_mode: host
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg16
+    profiles: ["local"]
+    environment:
+      POSTGRES_USER: ragdemo_user
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: ragdemo_db
+    ports:
+      - "55432:5432"
+    volumes:
+      - ragdemo_pgdata:/var/lib/postgresql/data
+
+volumes:
+  ragdemo_pgdata:
